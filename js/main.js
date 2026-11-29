@@ -4,7 +4,8 @@
    2. Highlight the current section in the nav
    3. Hide the side nav while scrolling
    4. Mobile menu: label + close on click
-   5. Footer year
+   5. Project filters
+   6. Footer year
    ========================================================= */
 
 /* 1. Fade-in on scroll — any element with class="reveal" */
@@ -91,7 +92,59 @@
   });
 })();
 
-/* 5. Footer year */
+/* 5. Project filters */
+(function () {
+  var filterGroup = document.querySelector('.project-filters');
+  if (!filterGroup) return;
+
+  var buttons = filterGroup.querySelectorAll('[data-project-filter]');
+  var projects = document.querySelectorAll('.project-item');
+
+  function categoryCount(category) {
+    if (category === 'all') return projects.length;
+
+    var count = 0;
+    projects.forEach(function (project) {
+      var categories = (project.getAttribute('data-category') || '').split(/\s+/);
+      if (categories.indexOf(category) !== -1) count += 1;
+    });
+    return count;
+  }
+
+  function applyFilter(category) {
+    projects.forEach(function (project) {
+      var categories = (project.getAttribute('data-category') || '').split(/\s+/);
+      var visible = category === 'all' || categories.indexOf(category) !== -1;
+      project.hidden = !visible;
+    });
+
+    buttons.forEach(function (button) {
+      var selected = button.getAttribute('data-project-filter') === category;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+  }
+
+  buttons.forEach(function (button) {
+    var category = button.getAttribute('data-project-filter');
+    var label = category === 'featured'
+      ? 'Featured'
+      : category === 'ai'
+        ? 'AI & Data'
+        : category === 'web'
+          ? 'Web Development'
+          : 'All';
+
+    button.textContent = label + ' (' + categoryCount(category) + ')';
+    button.addEventListener('click', function () {
+      applyFilter(category);
+    });
+  });
+
+  applyFilter('featured');
+})();
+
+/* 6. Footer year */
 (function () {
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

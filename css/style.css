@@ -343,6 +343,84 @@ button:focus-visible {
 @media (min-width: 768px) { .skill-list { font-size: 1rem; } }
 
 /* ---------- Projects & Education rows ---------- */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+  border: 1px solid var(--gray-800);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gray-400);
+  padding: 0.625rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+  border-color: var(--gray-500);
+  color: #fff;
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid var(--gray-500);
+  outline-offset: 3px;
+}
+
+.filter-btn.active {
+  border-color: #fff;
+  background: #fff;
+  color: #101010;
+}
+
+.project-item[hidden] {
+  display: none;
+}
+
+.project-status {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: var(--gray-600);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  color: var(--gray-300);
+  text-decoration-color: var(--gray-300);
+}
+
+.project-link-arrow {
+  display: inline-block;
+  color: var(--gray-500);
+  font-size: 1rem;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.project-link:hover .project-link-arrow,
+.project-link:focus-visible .project-link-arrow {
+  color: #fff;
+  transform: translate(2px, -2px);
+}
+
 .entry {
   border-top: 1px solid var(--gray-800);
   padding: 2rem 0;
